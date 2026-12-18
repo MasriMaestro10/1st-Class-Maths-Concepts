@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A-Level Maths Revision — 1st Class Maths</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            babyblue: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+            },
+            pinkred: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              400: '#fb7185',
+              500: '#f43f5e',
+              600: '#e11d48',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 font-sans antialiased">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 font-display font-bold text-lg text-slate-900">
+        <img
+          src="logo.png"
+          alt="1st Class Maths Logo"
+          class="w-9 h-9 rounded-lg object-contain"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <span class="hidden w-9 h-9 rounded-lg bg-gradient-to-br from-babyblue-400 to-babyblue-600 border-b-2 border-pinkred-500 text-white items-center justify-center text-xs font-extrabold shadow-sm">
+          1st
+        </span>
+        <span>1st Class <span class="text-babyblue-600">Maths</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="index.html" class="hover:text-slate-900">Home</a>
+
+        <div class="relative group">
+          <button class="flex items-center gap-1 text-babyblue-600 font-semibold py-2">
+            Revision
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute left-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-1.5">
+            <a href="gcse-edexcel.html" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">GCSE (Edexcel)</a>
+            <a href="gcse-aqa.html" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">GCSE (AQA)</a>
+            <a href="further-maths-l2.html" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">Level 2 Further Maths</a>
+            <a href="a-level-maths.html" class="block px-3 py-2 rounded-lg bg-babyblue-50 text-babyblue-700 font-semibold">A-Level Maths</a>
+            <div class="my-1 border-t border-slate-100"></div>
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-pinkred-50 text-pinkred-600 font-medium">Topic Appearance %</a>
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">Key Topics (Paper 2/3)</a>
+          </div>
+        </div>
+
+        <div class="relative group">
+          <button class="flex items-center gap-1 hover:text-slate-900 py-2">
+            Exam Papers
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute left-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-1.5">
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">GCSE Past Papers</a>
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">L2 Further Maths Papers</a>
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">A-Level Past Papers</a>
+            <div class="my-1 border-t border-slate-100"></div>
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-babyblue-600 font-medium">Practice Papers</a>
+          </div>
+        </div>
+
+        <a href="#" class="hover:text-pinkred-600 transition flex items-center gap-1">
+          <span>Spicy Questions</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-pinkred-500"></span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-pinkred-50 hover:bg-pinkred-100 text-pinkred-600 border border-pinkred-200 text-sm font-semibold transition">
+          Buy Me a Coffee
+        </a>
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
+      <a href="index.html" class="block py-2">Home</a>
+      <a href="gcse-edexcel.html" class="block py-2">GCSE (Edexcel) Revision</a>
+      <a href="gcse-aqa.html" class="block py-2">GCSE (AQA) Revision</a>
+      <a href="further-maths-l2.html" class="block py-2">Level 2 Further Maths</a>
+      <a href="a-level-maths.html" class="block py-2 text-babyblue-600 font-semibold">A-Level Maths</a>
+      <a href="#" class="block py-2">Exam Papers & Practice Papers</a>
+      <a href="#" class="block py-2 text-pinkred-600">Spicy Questions</a>
+      <a href="#" class="inline-flex items-center gap-1.5 mt-2 px-3.5 py-2 rounded-lg bg-pinkred-50 text-pinkred-600 border border-pinkred-200 font-semibold">Buy Me a Coffee</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+
+    <!-- Page Header -->
+    <div>
+      <a href="index.html" class="text-xs font-semibold text-babyblue-600 hover:underline">Back to Homepage</a>
+      <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+        A-Level <span class="text-babyblue-600">Maths</span> Revision
+      </h1>
+      <p class="text-sm text-slate-600 mt-1">
+        Pure, Mechanics, and Statistics topic resources for A-Level Maths.
+      </p>
+    </div>
+
+    <!-- Strand Overview Cards (Pure, Mechanics, Statistics) -->
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Pure -->
+      <div class="bg-white border-2 border-emerald-500 rounded-2xl overflow-hidden shadow-sm">
+        <div class="bg-emerald-500 text-white font-display font-bold text-center py-3 text-lg">Pure</div>
+        <div class="p-4 space-y-3">
+          <a href="#pure-year-1" class="block text-center border border-slate-200 hover:border-emerald-400 rounded-xl py-2.5 px-3 transition">
+            <div class="font-semibold text-sm text-slate-800">Year 1</div>
+            <div class="text-xs text-slate-400">Not started yet</div>
+          </a>
+          <a href="#pure-year-2" class="block text-center border border-slate-200 hover:border-emerald-400 rounded-xl py-2.5 px-3 transition">
+            <div class="font-semibold text-sm text-slate-800">Year 2</div>
+            <div class="text-xs text-slate-400">Not started yet</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mechanics -->
+      <div class="bg-white border-2 border-pinkred-500 rounded-2xl overflow-hidden shadow-sm">
+        <div class="bg-pinkred-500 text-white font-display font-bold text-center py-3 text-lg">Mechanics</div>
+        <div class="p-4 space-y-3">
+          <a href="#year-1-mechanics" class="block text-center bg-pinkred-500 hover:bg-pinkred-600 text-white rounded-xl py-2.5 px-3 font-semibold text-sm transition">
+            Year 1
+          </a>
+          <a href="#mechanics-year-2" class="block text-center border border-slate-200 hover:border-pinkred-400 rounded-xl py-2.5 px-3 transition">
+            <div class="font-semibold text-sm text-slate-800">Year 2</div>
+            <div class="text-xs text-slate-400">Not started yet</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Statistics -->
+      <div class="bg-white border-2 border-amber-500 rounded-2xl overflow-hidden shadow-sm">
+        <div class="bg-amber-500 text-white font-display font-bold text-center py-3 text-lg">Statistics</div>
+        <div class="p-4 space-y-3">
+          <a href="#year-1-statistics" class="block text-center bg-amber-500 hover:bg-amber-600 text-white rounded-xl py-2.5 px-3 font-semibold text-sm transition">
+            Year 1
+          </a>
+          <a href="#statistics-year-2" class="block text-center border border-slate-200 hover:border-amber-400 rounded-xl py-2.5 px-3 transition">
+            <div class="font-semibold text-sm text-slate-800">Year 2</div>
+            <div class="text-xs text-slate-400">Not started yet</div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Notice Banner -->
+    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 text-sm text-slate-700 space-y-1.5">
+      <p class="font-semibold text-slate-900">
+        Resources are being added progressively. Please be patient - these take quite a while to make!
+      </p>
+      <p class="text-slate-600">
+        The content on this page is primarily aimed at Edexcel's A-Level; however, the vast majority of it will apply to other exam boards. Where there are differences, I will try and reference these in the documentation and in the video explanation.
+      </p>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5">
+      <div class="relative">
+        <svg class="w-4 h-4 text-babyblue-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input
+          id="topicSearch"
+          type="text"
+          placeholder="Search for topics here..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:outline-none focus:ring-2 focus:ring-babyblue-400 text-sm"
+        />
+      </div>
+    </div>
+
+    <!-- Year 1 Mechanics -->
+    <section id="year-1-mechanics" class="space-y-3">
+      <h2 class="font-display text-xl sm:text-2xl font-extrabold text-pinkred-600">Year 1 Mechanics</h2>
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-pinkred-500 text-white font-display text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4">Topic</th>
+                <th class="py-3.5 px-3 text-center">Video</th>
+                <th class="py-3.5 px-3 text-center">Questions</th>
+                <th class="py-3.5 px-3 text-center">Solutions</th>
+                <th class="py-3.5 px-4 text-center">Condensed</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="topic-row hover:bg-pinkred-50/40">
+                <td class="py-3 px-4 font-semibold text-pinkred-600">Displacement Time Graphs</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-pinkred-50/40">
+                <td class="py-3 px-4 font-semibold text-pinkred-600">Velocity Time Graphs</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-pinkred-50/40">
+                <td class="py-3 px-4 font-semibold text-pinkred-600">Constant Acceleration Formulae</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-pinkred-50/40">
+                <td class="py-3 px-4 font-semibold text-pinkred-600">Vertical Motion Under Gravity</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-pinkred-50/40">
+                <td class="py-3 px-4 font-semibold text-pinkred-600">Variable Acceleration</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-pinkred-50/40">
+                <td class="py-3 px-4 font-semibold text-pinkred-600">Forces</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-pinkred-50/40">
+                <td class="py-3 px-4 font-semibold text-pinkred-600">Forces as Vectors</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-pinkred-50/40">
+                <td class="py-3 px-4 font-semibold text-pinkred-600">Connected Particles</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-pinkred-50/40">
+                <td class="py-3 px-4 font-semibold text-pinkred-600">Pulleys</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Year 1 Statistics -->
+    <section id="year-1-statistics" class="space-y-3">
+      <h2 class="font-display text-xl sm:text-2xl font-extrabold text-amber-600">Year 1 Statistics</h2>
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-amber-500 text-white font-display text-xs uppercase tracking-wider">
+                <th class="py-3.5 px-4">Topic</th>
+                <th class="py-3.5 px-3 text-center">Video</th>
+                <th class="py-3.5 px-3 text-center">Questions</th>
+                <th class="py-3.5 px-3 text-center">Solutions</th>
+                <th class="py-3.5 px-4 text-center">Condensed</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="topic-row hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-semibold text-amber-700">Sampling Methods</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-semibold text-amber-700">Measures of Central Tendency</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-semibold text-amber-700">Measures of Location/Spread</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-semibold text-amber-700">Variance and Standard Deviation</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-semibold text-amber-700">Linear Coding</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-semibold text-amber-700">Outliers, Box Plots and Cumulative Frequency</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-semibold text-amber-700">Histograms</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-semibold text-amber-700">Correlation and Regression Lines</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-semibold text-amber-700">Probability</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-semibold text-amber-700">Discrete Random Variables</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-semibold text-amber-700">The Binomial Distribution</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+              <tr class="topic-row hover:bg-amber-50/40">
+                <td class="py-3 px-4 font-semibold text-amber-700">Hypothesis Tests (Binomial)</td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center gap-1.5 justify-center px-2.5 py-1 rounded bg-pinkred-500 hover:bg-pinkred-600 text-white text-xs font-semibold transition"><svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Video</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-3 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+                <td class="py-3 px-4 text-center"><a href="#" class="inline-flex items-center justify-center px-2.5 py-1 rounded bg-pinkred-600 text-white text-xs font-bold">PDF</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Placeholders for Year 2 sections -->
+    <section id="pure-year-1" class="bg-white border border-slate-200 rounded-2xl p-5 text-sm text-slate-600">
+      <h2 class="font-display text-lg font-bold text-emerald-700">Pure — Year 1 &amp; Year 2</h2>
+      <p id="pure-year-2" class="mt-1">Not started yet — share screenshots when you want these topic tables added.</p>
+    </section>
+
+    <section id="mechanics-year-2" class="bg-white border border-slate-200 rounded-2xl p-5 text-sm text-slate-600">
+      <h2 class="font-display text-lg font-bold text-pinkred-600">Mechanics — Year 2</h2>
+      <p class="mt-1">Not started yet — share screenshots when you want this topic table added.</p>
+    </section>
+
+    <section id="statistics-year-2" class="bg-white border border-slate-200 rounded-2xl p-5 text-sm text-slate-600">
+      <h2 class="font-display text-lg font-bold text-amber-600">Statistics — Year 2</h2>
+      <p class="mt-1">Not started yet — share screenshots when you want this topic table added.</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>Copyright © 2022–2026 1st Class Maths. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a href="index.html" class="hover:text-slate-800">Home</a>
+        <a href="gcse-edexcel.html" class="hover:text-slate-800">GCSE Edexcel</a>
+        <a href="gcse-aqa.html" class="hover:text-slate-800">GCSE AQA</a>
+        <a href="further-maths-l2.html" class="hover:text-slate-800">Level 2 Further Maths</a>
+        <a href="a-level-maths.html" class="hover:text-slate-800">A-Level Maths</a>
+        <a href="#" class="hover:text-slate-800">Copyright Notice</a>
+        <a href="#" class="hover:text-slate-800">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('mobileMenuBtn');
+    const menu = document.getElementById('mobileMenu');
+    btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+    const searchInput = document.getElementById('topicSearch');
+    const rows = document.querySelectorAll('.topic-row');
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.toLowerCase().trim();
+      rows.forEach(row => {
+        const topicText = row.children[0].textContent.toLowerCase();
+        row.style.display = topicText.includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
