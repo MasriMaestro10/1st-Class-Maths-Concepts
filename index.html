@@ -1,1 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1st Class Maths — Free GCSE & A-Level Maths Revision</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            tealbrand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 font-sans antialiased">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-2.5 font-display font-bold text-lg text-slate-900">
+        <span class="w-8 h-8 rounded-lg bg-tealbrand-700 text-white flex items-center justify-center text-sm font-extrabold">1st</span>
+        <span>1st Class Maths</span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#" class="text-tealbrand-700 font-semibold">Home</a>
+
+        <!-- Revision Dropdown -->
+        <div class="relative group">
+          <button class="flex items-center gap-1 hover:text-slate-900 py-2">
+            Revision
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute left-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-1.5">
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-700">GCSE (Edexcel)</a>
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-700">GCSE (AQA)</a>
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-700">Level 2 Further Maths</a>
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-700">A-Level Maths</a>
+            <div class="my-1 border-t border-slate-100"></div>
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-700">Topic Appearance %</a>
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-700">Key Topics (Paper 2/3)</a>
+          </div>
+        </div>
+
+        <!-- Exam Papers Dropdown -->
+        <div class="relative group">
+          <button class="flex items-center gap-1 hover:text-slate-900 py-2">
+            Exam Papers
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="absolute left-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-1.5">
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-700">GCSE Past Papers</a>
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-700">L2 Further Maths Papers</a>
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-slate-50 text-slate-700">A-Level Past Papers</a>
+            <div class="my-1 border-t border-slate-100"></div>
+            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-tealbrand-50 text-tealbrand-700 font-medium">Practice Papers</a>
+          </div>
+        </div>
+
+        <a href="#" class="hover:text-slate-900">Spicy Questions</a>
+      </nav>
+
+      <!-- Right Action + Mobile Button -->
+      <div class="flex items-center gap-3">
+        <a href="#" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-sm font-semibold transition">
+          ☕ Buy Me a Coffee
+        </a>
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Toggle menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
+      <a href="#" class="block py-2 text-tealbrand-700 font-semibold">Home</a>
+      <a href="#" class="block py-2">Revision (GCSE, FM, A-Level)</a>
+      <a href="#" class="block py-2">Exam Papers & Practice Papers</a>
+      <a href="#" class="block py-2">Spicy Questions</a>
+      <a href="#" class="inline-flex items-center gap-1.5 mt-2 px-3.5 py-2 rounded-lg bg-amber-100 text-amber-900 font-semibold">☕ Buy Me a Coffee</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+
+    <!-- Compact Hero + Search & Filter -->
+    <section class="text-center max-w-2xl mx-auto space-y-5">
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
+        Free GCSE & A-Level Maths Revision
+      </h1>
+      <p class="text-slate-600 text-base sm:text-lg">
+        Past papers, topic booklets, video walkthroughs, and exam frequency analysis—all in one calm, fast place.
+      </p>
+
+      <!-- Live Search Bar -->
+      <div class="relative max-w-xl mx-auto">
+        <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search Edexcel, AQA, past papers, frequency..."
+          class="w-full pl-11 pr-4 py-3 rounded-xl bg-white border border-slate-200 shadow-sm focus:outline-none focus:ring-2 focus:ring-tealbrand-600 focus:border-transparent text-sm"
+        />
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="flex flex-wrap justify-center gap-2 pt-1">
+        <button data-filter="all" class="filter-pill px-4 py-1.5 rounded-full text-sm font-medium bg-tealbrand-700 text-white transition">All</button>
+        <button data-filter="gcse" class="filter-pill px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-600 hover:border-tealbrand-600 transition">GCSE</button>
+        <button data-filter="fm" class="filter-pill px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-600 hover:border-tealbrand-600 transition">Further Maths</button>
+        <button data-filter="alevel" class="filter-pill px-4 py-1.5 rounded-full text-sm font-medium bg-white border border-slate-200 text-slate-600 hover:border-tealbrand-600 transition">A-Level</button>
+      </div>
+    </section>
+
+    <!-- Resource Cards -->
+    <section class="space-y-8">
+      <!-- GCSE Section -->
+      <div class="resource-group" data-group="gcse">
+        <h2 class="font-display text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span> GCSE Maths
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="#" class="resource-card group bg-white border border-slate-200 rounded-2xl p-5 hover:border-tealbrand-600 hover:shadow-md transition" data-category="gcse">
+            <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 mb-3">Edexcel</span>
+            <h3 class="font-display font-bold text-slate-900 group-hover:text-tealbrand-700 transition">GCSE Revision</h3>
+            <p class="text-sm text-slate-500 mt-1">Topic questions & video walkthroughs.</p>
+          </a>
+
+          <a href="#" class="resource-card group bg-white border border-slate-200 rounded-2xl p-5 hover:border-tealbrand-600 hover:shadow-md transition" data-category="gcse">
+            <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 mb-3">AQA</span>
+            <h3 class="font-display font-bold text-slate-900 group-hover:text-tealbrand-700 transition">GCSE Revision</h3>
+            <p class="text-sm text-slate-500 mt-1">Topic questions & video walkthroughs.</p>
+          </a>
+
+          <a href="#" class="resource-card group bg-white border border-slate-200 rounded-2xl p-5 hover:border-tealbrand-600 hover:shadow-md transition" data-category="gcse">
+            <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 mb-3">All Boards</span>
+            <h3 class="font-display font-bold text-slate-900 group-hover:text-tealbrand-700 transition">GCSE Past Papers</h3>
+            <p class="text-sm text-slate-500 mt-1">Edexcel, AQA & OCR papers + mark schemes.</p>
+          </a>
+
+          <a href="#" class="resource-card group bg-white border border-slate-200 rounded-2xl p-5 hover:border-tealbrand-600 hover:shadow-md transition" data-category="gcse">
+            <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-tealbrand-50 text-tealbrand-700 mb-3">Data</span>
+            <h3 class="font-display font-bold text-slate-900 group-hover:text-tealbrand-700 transition">Topic Frequency Analysis</h3>
+            <p class="text-sm text-slate-500 mt-1">See which topics appear most often.</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Further Maths & A-Level Section -->
+      <div class="resource-group" data-group="upper">
+        <h2 class="font-display text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-tealbrand-600"></span> Further Maths & A-Level
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a href="#" class="resource-card group bg-white border border-slate-200 rounded-2xl p-5 hover:border-tealbrand-600 hover:shadow-md transition" data-category="fm">
+            <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 mb-3">Level 2</span>
+            <h3 class="font-display font-bold text-slate-900 group-hover:text-tealbrand-700 transition">Further Maths Revision</h3>
+            <p class="text-sm text-slate-500 mt-1">Practice questions & worked guides.</p>
+          </a>
+
+          <a href="#" class="resource-card group bg-white border border-slate-200 rounded-2xl p-5 hover:border-tealbrand-600 hover:shadow-md transition" data-category="fm">
+            <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 mb-3">Level 2</span>
+            <h3 class="font-display font-bold text-slate-900 group-hover:text-tealbrand-700 transition">Further Maths Papers</h3>
+            <p class="text-sm text-slate-500 mt-1">Full past papers & mark schemes.</p>
+          </a>
+
+          <a href="#" class="resource-card group bg-white border border-slate-200 rounded-2xl p-5 hover:border-tealbrand-600 hover:shadow-md transition" data-category="alevel">
+            <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-3">A-Level</span>
+            <h3 class="font-display font-bold text-slate-900 group-hover:text-tealbrand-700 transition">A-Level Revision</h3>
+            <p class="text-sm text-slate-500 mt-1">Pure, Stats & Mechanics resources.</p>
+          </a>
+
+          <a href="#" class="resource-card group bg-white border border-slate-200 rounded-2xl p-5 hover:border-tealbrand-600 hover:shadow-md transition" data-category="alevel">
+            <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 mb-3">All Boards</span>
+            <h3 class="font-display font-bold text-slate-900 group-hover:text-tealbrand-700 transition">A-Level Past Papers</h3>
+            <p class="text-sm text-slate-500 mt-1">Edexcel, AQA & OCR past papers.</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Featured Banner Card: Practice Papers -->
+      <a href="#" class="block bg-tealbrand-50 border border-tealbrand-100 rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-tealbrand-600 transition">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-tealbrand-700 mb-1">Featured</span>
+          <h3 class="font-display text-xl font-bold text-slate-900">Practice Papers (Original Predicted Papers)</h3>
+          <p class="text-sm text-slate-600 mt-1">Original papers made specifically for exam prep, complete with YouTube video solutions.</p>
+        </div>
+        <span class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-tealbrand-700 text-white text-sm font-semibold whitespace-nowrap">
+          Browse Papers →
+        </span>
+      </a>
+    </section>
+
+    <!-- Latest Updates Feed -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-6">
+      <h2 class="font-display text-lg font-bold text-slate-900 mb-4">Latest Updates</h2>
+      <ul class="divide-y divide-slate-100 text-sm">
+        <li class="py-3 flex flex-wrap items-center gap-3">
+          <span class="text-xs font-mono text-slate-400">26/05/25</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">Site</span>
+          <span class="text-slate-700">Added search and filter options to GCSE revision pages</span>
+        </li>
+        <li class="py-3 flex flex-wrap items-center gap-3">
+          <span class="text-xs font-mono text-slate-400">10/05/25</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-tealbrand-50 text-tealbrand-700">Questions</span>
+          <span class="text-slate-700">Added Simultaneous Equations questions & YouTube video walkthrough</span>
+        </li>
+        <li class="py-3 flex flex-wrap items-center gap-3">
+          <span class="text-xs font-mono text-slate-400">04/05/25</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">AQA</span>
+          <span class="text-slate-700">Added Sets and Venn Diagrams (AQA) questions to GCSE Revision page</span>
+        </li>
+        <li class="py-3 flex flex-wrap items-center gap-3">
+          <span class="text-xs font-mono text-slate-400">31/03/25</span>
+          <span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-800">Papers</span>
+          <span class="text-slate-700">Unlocked AQA November 2023 GCSE Past Papers</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Slim Modern Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div>© 2022–2026 1st Class Maths. Redesign concept.</div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="#" class="hover:text-slate-900">YouTube</a>
+        <a href="#" class="hover:text-slate-900">Bluesky</a>
+        <a href="#" class="hover:text-slate-900">Instagram</a>
+        <a href="#" class="hover:text-slate-900">TikTok</a>
+        <a href="mailto:tom@1stclassmaths.com" class="hover:text-slate-900">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Search, Filter & Mobile Menu -->
+  <script>
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    const searchInput = document.getElementById('searchInput');
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const cards = document.querySelectorAll('.resource-card');
+    let activeFilter = 'all';
+
+    function applyFilters() {
+      const query = searchInput.value.toLowerCase().trim();
+      cards.forEach(card => {
+        const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const matchesSearch = card.innerText.toLowerCase().includes(query);
+        card.classList.toggle('hidden', !(matchesCategory && matchesSearch));
+      });
+    }
+
+    filterPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        activeFilter = pill.dataset.filter;
+        filterPills.forEach(p => {
+          p.classList.remove('bg-tealbrand-700', 'text-white');
+          p.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+        });
+        pill.classList.add('bg-tealbrand-700', 'text-white');
+        pill.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>
 
