@@ -65,21 +65,30 @@
         <a href="#" class="text-babyblue-600 font-semibold">Home</a>
 
         <!-- Revision Dropdown -->
-        <div class="relative group">
-          <button class="flex items-center gap-1 hover:text-slate-900 py-2">
-            Revision
-            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
-          </button>
-          <div class="absolute left-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all p-1.5">
-            <a href="gcse-edexcel.html" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">GCSE (Edexcel)</a>
-            <a href="gcse-aqa.html" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">GCSE (AQA)</a>
-            <a href="further-maths-l2.html" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">Level 2 Further Maths</a>
-            <a href="a-level-maths.html" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">A-Level Maths</a>
-            <div class="my-1 border-t border-slate-100"></div>
-            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-pinkred-50 text-pinkred-600 font-medium">Topic Appearance %</a>
-            <a href="#" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">Key Topics (Paper 2/3)</a>
-          </div>
-        </div>
+        <div class="relative group" data-dropdown>
+  <button
+    type="button"
+    data-dropdown-toggle
+    aria-expanded="false"
+    class="flex items-center gap-1 hover:text-slate-900 py-2"
+  >
+    Revision
+    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7"/></svg>
+  </button>
+  <div
+    data-dropdown-menu
+    class="hidden group-hover:block absolute left-0 mt-1 w-52 bg-white border border-slate-200 rounded-xl shadow-lg z-50 p-1.5"
+  >
+    <a href="gcse-edexcel.html" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">GCSE (Edexcel)</a>
+    <a href="gcse-aqa.html" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">GCSE (AQA)</a>
+    <a href="further-maths-l2.html" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">Level 2 Further Maths</a>
+    <a href="a-level-maths.html" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">A-Level Maths</a>
+    <div class="my-1 border-t border-slate-100"></div>
+    <a href="#" class="block px-3 py-2 rounded-lg hover:bg-pinkred-50 text-pinkred-600 font-medium">Topic Appearance %</a>
+    <a href="#" class="block px-3 py-2 rounded-lg hover:bg-babyblue-50 text-slate-700">Key Topics (Paper 2/3)</a>
+  </div>
+</div>
+
 
         <!-- Exam Papers Dropdown -->
         <div class="relative group">
