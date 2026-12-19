@@ -293,38 +293,44 @@
 
   <!-- Interactive Search, Filter & Mobile Menu -->
   <script>
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+   document.querySelectorAll('[data-dropdown]').forEach(dropdown => {
+  const toggle = dropdown.querySelector('[data-dropdown-toggle]');
+  const menu = dropdown.querySelector('[data-dropdown-menu]');
+  if (!toggle || !menu) return;
 
-    const searchInput = document.getElementById('searchInput');
-    const filterPills = document.querySelectorAll('.filter-pill');
-    const cards = document.querySelectorAll('.resource-card');
-    let activeFilter = 'all';
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = !menu.classList.contains('hidden');
 
-    function applyFilters() {
-      const query = searchInput.value.toLowerCase().trim();
-      cards.forEach(card => {
-        const matchesCategory = activeFilter === 'all' || card.dataset.category === activeFilter;
-        const matchesSearch = card.innerText.toLowerCase().includes(query);
-        card.classList.toggle('hidden', !(matchesCategory && matchesSearch));
-      });
-    }
-
-    filterPills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        activeFilter = pill.dataset.filter;
-        filterPills.forEach(p => {
-          p.classList.remove('bg-babyblue-500', 'text-white', 'shadow-sm');
-          p.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600');
-        });
-        pill.classList.add('bg-babyblue-500', 'text-white', 'shadow-sm');
-        pill.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600');
-        applyFilters();
-      });
+    document.querySelectorAll('[data-dropdown-menu]').forEach(otherMenu => {
+      otherMenu.classList.add('hidden');
+    });
+    document.querySelectorAll('[data-dropdown-toggle]').forEach(otherBtn => {
+      otherBtn.setAttribute('aria-expanded', 'false');
     });
 
-    searchInput.addEventListener('input', applyFilters);
+    if (!isOpen) {
+      menu.classList.remove('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  menu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+});
+
+document.addEventListener('click', () => {
+  document.querySelectorAll('[data-dropdown-menu]').forEach(menu => {
+    menu.classList.add('hidden');
+  });
+  document.querySelectorAll('[data-dropdown-toggle]').forEach(btn => {
+    btn.setAttribute('aria-expanded', 'false');
+  });
+});
   </script>
 </body>
 </html>
