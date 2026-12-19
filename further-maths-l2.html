@@ -320,20 +320,34 @@
   </footer>
 
   <script>
-    const btn = document.getElementById('mobileMenuBtn');
-    const menu = document.getElementById('mobileMenu');
-    btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    document.querySelectorAll('[data-dropdown]').forEach((dropdown) => {
+  const toggle = dropdown.querySelector('[data-dropdown-toggle]');
+  const menu = dropdown.querySelector('[data-dropdown-menu]');
+  if (!toggle || !menu) return;
 
-    const searchInput = document.getElementById('topicSearch');
-    const rows = document.querySelectorAll('.topic-row');
+  toggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
 
-    searchInput.addEventListener('input', () => {
-      const q = searchInput.value.toLowerCase().trim();
-      rows.forEach(row => {
-        const topicText = row.children[0].textContent.toLowerCase();
-        row.style.display = topicText.includes(q) ? '' : 'none';
-      });
-    });
+    const willOpen = menu.classList.contains('hidden');
+
+    document.querySelectorAll('[data-dropdown-menu]').forEach((m) => m.classList.add('hidden'));
+    document.querySelectorAll('[data-dropdown-toggle]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+
+    if (willOpen) {
+      menu.classList.remove('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-dropdown]')) {
+    document.querySelectorAll('[data-dropdown-menu]').forEach((m) => m.classList.add('hidden'));
+    document.querySelectorAll('[data-dropdown-toggle]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  }
+});
+
   </script>
 </body>
 </html>
