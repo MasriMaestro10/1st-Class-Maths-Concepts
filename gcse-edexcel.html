@@ -1107,34 +1107,33 @@
   </footer>
 
   <script>
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('[data-dropdown]').forEach((dropdown) => {
+  const toggle = dropdown.querySelector('[data-dropdown-toggle]');
+  const menu = dropdown.querySelector('[data-dropdown-menu]');
+  if (!toggle || !menu) return;
 
-    const topicSearch = document.getElementById('topicSearch');
-    const gradeBtns = document.querySelectorAll('.grade-btn');
-    const rows = document.querySelectorAll('.topic-row');
-    let selectedGrade = 'all';
+  toggle.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
 
-    function filterTopics() {
-      const q = topicSearch.value.toLowerCase().trim();
-      rows.forEach(row => {
-        const gradeMatch = selectedGrade === 'all' || row.dataset.grade === selectedGrade;
-        const textMatch = row.innerText.toLowerCase().includes(q);
-        row.classList.toggle('hidden', !(gradeMatch && textMatch));
-      });
+    const willOpen = menu.classList.contains('hidden');
+
+    document.querySelectorAll('[data-dropdown-menu]').forEach((m) => m.classList.add('hidden'));
+    document.querySelectorAll('[data-dropdown-toggle]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+
+    if (willOpen) {
+      menu.classList.remove('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
     }
+  });
+});
 
-    gradeBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedGrade = btn.dataset.grade;
-        gradeBtns.forEach(b => b.classList.remove('ring-2', 'ring-babyblue-500'));
-        btn.classList.add('ring-2', 'ring-babyblue-500');
-        filterTopics();
-      });
-    });
-
-    topicSearch.addEventListener('input', filterTopics);
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-dropdown]')) {
+    document.querySelectorAll('[data-dropdown-menu]').forEach((m) => m.classList.add('hidden'));
+    document.querySelectorAll('[data-dropdown-toggle]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
+  }
+});
   </script>
 </body>
 </html>
